@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- App Metadata -->
+    <key>CFBundleName</key>
+    <string>FileSalvage</string>
+    <key>CFBundleIdentifier</key>
+    <string>com.yourcompany.filesalvage</string>
+    <key>CFBundleVersion</key>
+    <string>1</string>
+    <key>CFBundleShortVersionString</key>
+    <string>1.0.0</string>
+    <key>CFBundleExecutable</key>
+    <string>$(EXECUTABLE_NAME)</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    <key>LSRequiresIPhoneOS</key>
+    <true/>
+    <key>UIRequiredDeviceCapabilities</key>
+    <array>
+        <string>armv7</string>
+    </array>
+
+    <!-- Deployment -->
+    <key>MinimumOSVersion</key>
+    <string>16.0</string>
+    <key>UIDeviceFamily</key>
+    <array>
+        <integer>1</integer>  <!-- iPhone -->
+        <integer>2</integer>  <!-- iPad -->
+    </array>
+
+    <!-- Orientation -->
+    <key>UISupportedInterfaceOrientations</key>
+    <array>
+        <string>UIInterfaceOrientationPortrait</string>
+        <string>UIInterfaceOrientationLandscapeLeft</string>
+        <string>UIInterfaceOrientationLandscapeRight</string>
+    </array>
+
+    <!-- REQUIRED PRIVACY DESCRIPTIONS - Must fill these in for App Store -->
+
+    <!-- Photos - REQUIRED to scan photo library -->
+    <key>NSPhotoLibraryUsageDescription</key>
+    <string>FileSalvage needs access to your photo library to scan for and recover deleted photos and videos.</string>
+
+    <!-- Photos - Write back recovered media -->
+    <key>NSPhotoLibraryAddUsageDescription</key>
+    <string>FileSalvage needs permission to save recovered photos and videos back to your photo library.</string>
+
+    <!-- Contacts - Scan for deleted contacts -->
+    <key>NSContactsUsageDescription</key>
+    <string>FileSalvage needs access to your contacts to scan for and help recover deleted contact information.</string>
+
+    <!-- Face ID (if used for vault/security feature) -->
+    <key>NSFaceIDUsageDescription</key>
+    <string>FileSalvage uses Face ID to protect your recovered files.</string>
+
+    <!-- App Transport Security -->
+    <key>NSAppTransportSecurity</key>
+    <dict>
+        <key>NSAllowsArbitraryLoads</key>
+        <false/>
+    </dict>
+
+    <!-- Scene Configuration (SwiftUI lifecycle) -->
+    <key>UIApplicationSceneManifest</key>
+    <dict>
+        <key>UIApplicationSupportsMultipleScenes</key>
+        <false/>
+    </dict>
+
+    <!-- Status Bar -->
+    <key>UIStatusBarStyle</key>
+    <string>UIStatusBarStyleLightContent</string>
+    <key>UIViewControllerBasedStatusBarAppearance</key>
+    <false/>
+
+    <!-- Background Modes (for long scans) -->
+    <key>UIBackgroundModes</key>
+    <array>
+        <string>processing</string>
+        <string>background-task-scheduler</string>
+    </array>
+
+    <!-- Background Task IDs -->
+    <key>BGTaskSchedulerPermittedIdentifiers</key>
+    <array>
+        <string>com.yourcompany.filesalvage.scan</string>
+        <string>com.yourcompany.filesalvage.recovery</string>
+    </array>
+</dict>
+</plist>
